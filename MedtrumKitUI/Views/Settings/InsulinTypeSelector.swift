@@ -37,18 +37,22 @@ struct InsulinTypeSelector: View {
     @ViewBuilder private var elaraBody: some View {
         VStack(alignment: .leading) {
             List {
-                Section {
-                    Text(
-                        "Select the type of insulin that you will be using",
-                        comment: "Title text for insulin type confirmation page"
-                    )
+                Group {
+                    Section {
+                        Text(
+                            "Select the type of insulin that you will be using",
+                            comment: "Title text for insulin type confirmation page"
+                        )
 
-                    ScrollView {
-                        InsulinTypeChooser(insulinType: $insulinType, supportedInsulinTypes: supportedInsulinTypes)
-                            .padding(.horizontal)
+                        ScrollView {
+                            InsulinTypeChooser(insulinType: $insulinType, supportedInsulinTypes: supportedInsulinTypes)
+                                .padding(.horizontal)
+                        }
                     }
                 }
+                .elaraRows()
             }
+            .elaraListBackground()
 
             Spacer()
 

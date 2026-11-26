@@ -14,26 +14,30 @@ struct PatchDeactivationView: View {
     @ViewBuilder private var elaraBody: some View {
         VStack {
             List {
-                Section {
-                    PumpImage(is300u: viewModel.is300u)
-                    Text(
-                        "When clicking on the button, you will get a Biometrics prompt. Once completed, the patch will be deactivated and you will be prompted to pair a new patch.",
-                        comment: "Instructions for deactivate patch"
-                    )
-                }
-
-                Section {
-                    Button(action: { showingSteps = true }) {
-                        Label(
-                            String(
-                                localized: "How to Remove the Patch",
-                                comment: "Title of the step-by-step patch removal guide, and of the button opening it"
-                            ),
-                            systemImage: "questionmark.circle.fill"
+                Group {
+                    Section {
+                        PumpImage(is300u: viewModel.is300u)
+                        Text(
+                            "When clicking on the button, you will get a Biometrics prompt. Once completed, the patch will be deactivated and you will be prompted to pair a new patch.",
+                            comment: "Instructions for deactivate patch"
                         )
                     }
+
+                    Section {
+                        Button(action: { showingSteps = true }) {
+                            Label(
+                                String(
+                                    localized: "How to Remove the Patch",
+                                    comment: "Title of the step-by-step patch removal guide, and of the button opening it"
+                                ),
+                                systemImage: "questionmark.circle.fill"
+                            )
+                        }
+                    }
                 }
+                .elaraRows()
             }
+            .elaraListBackground()
             Spacer()
 
             if !viewModel.deactivationError.isEmpty {

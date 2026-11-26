@@ -14,25 +14,29 @@ struct PumpBaseSettingsView: View {
     @ViewBuilder private var elaraBody: some View {
         VStack {
             List {
-                Section {
-                    PumpImage(is300u: viewModel.is300u)
-                    VStack(alignment: .leading) {
-                        HStack {
-                            Text("Serial number", comment: "Label for serial number")
-                                .foregroundStyle(.primary)
-                            Spacer()
-                            TextField("1234ABCD", text: $viewModel.serialNumber.max(8))
-                                .multilineTextAlignment(.trailing)
+                Group {
+                    Section {
+                        PumpImage(is300u: viewModel.is300u)
+                        VStack(alignment: .leading) {
+                            HStack {
+                                Text("Serial number", comment: "Label for serial number")
+                                    .foregroundStyle(.primary)
+                                Spacer()
+                                TextField("1234ABCD", text: $viewModel.serialNumber.max(8))
+                                    .multilineTextAlignment(.trailing)
+                            }
+                            Text(
+                                "Make sure the Serial Number is correct before connecting it to the patch.",
+                                comment: "Label for checking SN"
+                            )
+                            .padding(.top, 10)
+                            .foregroundStyle(.primary)
                         }
-                        Text(
-                            "Make sure the Serial Number is correct before connecting it to the patch.",
-                            comment: "Label for checking SN"
-                        )
-                        .padding(.top, 10)
-                        .foregroundStyle(.primary)
                     }
                 }
+                .elaraRows()
             }
+            .elaraListBackground()
             Spacer()
             if !viewModel.errorMessage.isEmpty {
                 Text(viewModel.errorMessage)

@@ -13,14 +13,18 @@ struct OnboardingWelcomeView: View {
     @ViewBuilder private var elaraBody: some View {
         VStack {
             List {
-                Section {
-                    PumpImage(is300u: false)
-                    Text(
-                        "You will start by setting up your insulin type & basic patch settings before activating your patch.",
-                        comment: "Welcome text for MedtrumKit"
-                    )
+                Group {
+                    Section {
+                        PumpImage(is300u: false)
+                        Text(
+                            "You will start by setting up your insulin type & basic patch settings before activating your patch.",
+                            comment: "Welcome text for MedtrumKit"
+                        )
+                    }
                 }
+                .elaraRows()
             }
+            .elaraListBackground()
             Spacer()
 
             Button(action: { nextStep() }) {

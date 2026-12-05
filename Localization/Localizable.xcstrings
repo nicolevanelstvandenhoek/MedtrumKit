@@ -6027,8 +6027,26 @@
         }
       }
     },
-    "Allow camera access in Settings to scan the serial number, or type it in instead." : {},
-    "Another app is using the camera, or the phone needs a moment. Try again shortly, or type the serial number in instead." : {},
+    "Allow camera access in Settings to scan the serial number, or type it in instead." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geef in Instellingen toegang tot de camera om het serienummer te scannen, of typ het in."
+          }
+        }
+      }
+    },
+    "Another app is using the camera, or the phone needs a moment. Try again shortly, or type the serial number in instead." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Een andere app gebruikt de camera, of de telefoon heeft even nodig. Probeer het zo opnieuw, of typ het serienummer in."
+          }
+        }
+      }
+    },
     "Are you sure you want to stop using Medtrum TouchCare Nano 200u/300u?" : {
       "comment" : "Message for PumpManager deletion action sheet",
       "extractionState" : "manual",
@@ -8037,6 +8055,12 @@
             "state" : "translated",
             "value" : "Bolus issue. Bolus is below the minimum of 0.05U"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bolusprobleem. De bolus is lager dan het minimum van 0,05 E"
+          }
         }
       }
     },
@@ -8380,8 +8404,26 @@
         }
       }
     },
-    "Camera Access Is Off" : {},
-    "Camera Is Busy" : {},
+    "Camera Access Is Off" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cameratoegang staat uit"
+          }
+        }
+      }
+    },
+    "Camera Is Busy" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Camera is bezet"
+          }
+        }
+      }
+    },
     "Cancel" : {
       "comment" : "cancel force remove",
       "extractionState" : "manual",
@@ -14840,7 +14882,16 @@
         }
       }
     },
-    "Find it on the back of the pump base, or on the product box." : {},
+    "Find it on the back of the pump base, or on the product box." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je vindt het op de achterkant van de pompbasis of op de doos."
+          }
+        }
+      }
+    },
     "Fold down and break the tab of the patch, then push the pump base up from the bottom to remove it." : {
       "localizations" : {
         "nl" : {
@@ -15747,7 +15798,16 @@
         }
       }
     },
-    "Illustration of the pump base, showing the serial number sticker on its back." : {},
+    "Illustration of the pump base, showing the serial number sticker on its back." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afbeelding van de pompbasis met de sticker met het serienummer op de achterkant."
+          }
+        }
+      }
+    },
     "Information" : {
       "comment" : "The title for patch/pump information",
       "extractionState" : "manual",
@@ -21530,7 +21590,16 @@
         }
       }
     },
-    "Open Settings" : {},
+    "Open Settings" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Instellingen"
+          }
+        }
+      }
+    },
     "PREPARE SITE" : {
       "localizations" : {
         "nl" : {
@@ -29985,7 +30054,16 @@
         }
       }
     },
-    "Scan Serial Number" : {},
+    "Scan Serial Number" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scan serienummer"
+          }
+        }
+      }
+    },
     "Scheduled Basal" : {
       "comment" : "Title of insulin delivery section",
       "extractionState" : "manual",

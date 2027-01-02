@@ -211,7 +211,6 @@ struct PatchSettingsView: View {
                 }
                 .elaraListBackground()
                 .onChange(of: viewModel.expirationTimer) { _, newValue in
-                    // The warning is below the picker, scroll to it
                     guard newValue == 0, isEditingExpirationTimer else { return }
                     DispatchQueue.main.async {
                         withAnimation {

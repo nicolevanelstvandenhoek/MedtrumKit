@@ -645,6 +645,35 @@
         }
       }
     },
+    "%lld could not be read" : {
+      "comment" : "patch history: the numbers kept without their record",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld could not be read"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld could not be read"
+                }
+              }
+            }
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld konden niet worden gelezen"
+          }
+        }
+      }
+    },
     "%lld hr %lld min" : {
       "comment" : "temp basal remaining hours+minutes",
       "extractionState" : "manual",
@@ -965,6 +994,65 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld 分钟"
+          }
+        }
+      }
+    },
+    "%lld records · %lld missing" : {
+      "comment" : "patch history: the records kept, and the numbers with none",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@records@ · %#@missing@"
+          },
+          "substitutions" : {
+            "missing" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg missing"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg missing"
+                    }
+                  }
+                }
+              }
+            },
+            "records" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg record"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg records"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld records · %lld ontbreken"
           }
         }
       }
@@ -3549,6 +3637,28 @@
         }
       }
     },
+    "A status showed the patch running a temp basal the app has no record of." : {
+      "comment" : "uncertain delivery cause: a temp basal running that the app did not know of",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Een status liet zien dat de patch een tijdelijke basaal gaf waarvan de app niets weet."
+          }
+        }
+      }
+    },
+    "A status shows the temp basal still running: the cancel did not stop it." : {
+      "comment" : "uncertain delivery status: temp basal still running",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Een status laat zien dat de tijdelijke basaal nog loopt: het annuleren heeft hem niet gestopt."
+          }
+        }
+      }
+    },
     "APPLY PATCH" : {
       "localizations" : {
         "nl" : {
@@ -4873,6 +4983,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "闹钟设置"
+          }
+        }
+      }
+    },
+    "Alert: Bolus stalled" : {
+      "comment" : "alert bolus stalled",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Melding: bolus vastgelopen"
           }
         }
       }
@@ -7887,6 +8008,38 @@
         }
       }
     },
+    "Bolus counted as delivered" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bolus als afgegeven geteld"
+          }
+        }
+      }
+    },
+    "Bolus counted too high" : {
+      "comment" : "Title bolus over-counted notification",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bolus te hoog geteld"
+          }
+        }
+      }
+    },
+    "Bolus delivery stalled" : {
+      "comment" : "Title bolus stalled notification",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bolusafgifte vastgelopen"
+          }
+        }
+      }
+    },
     "Bolus in progress..." : {
       "localizations" : {
         "ar" : {
@@ -8388,6 +8541,39 @@
         }
       }
     },
+    "Bolus not counted" : {
+      "comment" : "Title bolus not counted notification",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bolus niet geteld"
+          }
+        }
+      }
+    },
+    "Bolus not fully counted" : {
+      "comment" : "Title bolus under-counted notification",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bolus niet volledig geteld"
+          }
+        }
+      }
+    },
+    "Bolus of %1$@ U (%2$@)" : {
+      "comment" : "uncertain delivery notice: the bolus, and when",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bolus van %1$@ E (%2$@)"
+          }
+        }
+      }
+    },
     "CONNECT PUMP BASE" : {
       "localizations" : {
         "nl" : {
@@ -8582,6 +8768,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "取消"
+          }
+        }
+      }
+    },
+    "Cancel of the temp basal of %1$@ U/h (%2$@)" : {
+      "comment" : "uncertain delivery notice: the cancel of a temp basal, and when",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annuleren van tijdelijke basaal van %1$@ E/u (%2$@)"
           }
         }
       }
@@ -9234,6 +9431,28 @@
         }
       }
     },
+    "Check the infusion site and your glucose. If it keeps rising, replace the patch: its record will not tell whether the insulin went in." : {
+      "comment" : "uncertain delivery advice for a bolus that stalled",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controleer de infuusplek en je glucose. Blijft die stijgen, vervang dan de patch: uit het record is niet af te leiden of de insuline erin is gegaan."
+          }
+        }
+      }
+    },
+    "Check the patch's basal. Setting or cancelling a temp basal from the app replaces it." : {
+      "comment" : "uncertain delivery advice for an unknown temp basal",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controleer de basaal van de patch. Een tijdelijke basaal instellen of annuleren vanuit de app vervangt hem."
+          }
+        }
+      }
+    },
     "Checked at" : {
       "comment" : "Text for pump time synced at",
       "extractionState" : "manual",
@@ -9568,6 +9787,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "清除警报"
+          }
+        }
+      }
+    },
+    "Clear settled" : {
+      "comment" : "button clearing the settled uncertain deliveries",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afgehandelde wissen"
           }
         }
       }
@@ -10554,6 +10784,39 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "继续"
+          }
+        }
+      }
+    },
+    "Counted as running until a status shows whether the cancel stopped it." : {
+      "comment" : "uncertain delivery status: temp basal counted running",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Als lopend geteld tot een status laat zien of het annuleren hem heeft gestopt."
+          }
+        }
+      }
+    },
+    "Counted as the %@ U the patch reported until its record says what it delivered." : {
+      "comment" : "uncertain delivery status: bolus counted as reported",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geteld als de %@ E die de patch meldde, tot het record zegt wat hij heeft afgegeven."
+          }
+        }
+      }
+    },
+    "Counted as the full %@ U until the patch's record says what it delivered." : {
+      "comment" : "uncertain delivery status: bolus counted in full",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geteld als de volledige %@ E, tot het record van de patch zegt wat hij heeft afgegeven."
           }
         }
       }
@@ -11870,6 +12133,17 @@
         }
       }
     },
+    "Delivered slowly: up to %lld s between the patch's steps, then at its pace to the end." : {
+      "comment" : "uncertain delivery cause: a bolus that stalled, then went on at the patch's pace (longest gap in seconds)",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Langzaam afgegeven: tot %lld s tussen de stappen van de patch, daarna in zijn tempo tot het einde."
+          }
+        }
+      }
+    },
     "Disabled" : {
       "comment" : "Label for disabled",
       "extractionState" : "manual",
@@ -12566,6 +12840,17 @@
         }
       }
     },
+    "Don't bolus again to make up for it. Keep the phone near the patch: its record is usually read within minutes." : {
+      "comment" : "uncertain delivery advice for a bolus",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geef geen extra bolus om dit goed te maken. Houd de telefoon bij de patch: het record wordt meestal binnen enkele minuten gelezen."
+          }
+        }
+      }
+    },
     "Done" : {
       "comment" : "Button for closing settings",
       "extractionState" : "manual",
@@ -13210,6 +13495,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "启用静音铃声"
+          }
+        }
+      }
+    },
+    "Every record of this patch kept on the phone, not only the newest 200." : {
+      "comment" : "patch records: footer of the full history row",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle records van deze patch die op de telefoon bewaard zijn, niet alleen de nieuwste 200."
           }
         }
       }
@@ -14882,6 +15178,28 @@
         }
       }
     },
+    "Final without its record: counted as %@ U." : {
+      "comment" : "uncertain delivery status: settled by estimate",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Definitief zonder record: geteld als %@ E."
+          }
+        }
+      }
+    },
+    "Final: %@ U." : {
+      "comment" : "uncertain delivery status: final, how not known",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Definitief: %@ E."
+          }
+        }
+      }
+    },
     "Find it on the back of the pump base, or on the product box." : {
       "localizations" : {
         "nl" : {
@@ -15066,6 +15384,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "强制移除"
+          }
+        }
+      }
+    },
+    "Full history" : {
+      "comment" : "patch records: the row opening the current patch's full record history",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volledige historie"
           }
         }
       }
@@ -15406,6 +15735,27 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "返回泵基地"
+          }
+        }
+      }
+    },
+    "Group by dose" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Groeperen per dosis"
+          }
+        }
+      }
+    },
+    "History" : {
+      "comment" : "previous patch details: the row opening the patch's record history",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Historie"
           }
         }
       }
@@ -15804,6 +16154,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Afbeelding van de pompbasis met de sticker met het serienummer op de achterkant."
+          }
+        }
+      }
+    },
+    "In flight" : {
+      "comment" : "A heading for the list of doses that the pump is currently sending.",
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Onderweg"
           }
         }
       }
@@ -17476,6 +17838,28 @@
         }
       }
     },
+    "Keep the phone near the patch: a status or its record settles it. If its records cannot be read, it may stay uncertain." : {
+      "comment" : "uncertain delivery advice for a temp basal not reported",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Houd de telefoon bij de patch: een status of het record handelt het af. Als de records niet te lezen zijn, kan het onzeker blijven."
+          }
+        }
+      }
+    },
+    "Keep the phone near the patch: the next status settles it." : {
+      "comment" : "uncertain delivery advice for a cancel",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Houd de telefoon bij de patch: de volgende status handelt het af."
+          }
+        }
+      }
+    },
     "Last Sync" : {
       "comment" : "Text for last sync",
       "extractionState" : "manual",
@@ -18448,6 +18832,17 @@
         }
       }
     },
+    "Lost the connection" : {
+      "comment" : "patch history: the fill stopped as the link was lost",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbinding verloren"
+          }
+        }
+      }
+    },
     "Make sure the Serial Number is correct before connecting it to the patch." : {
       "comment" : "Label for checking SN",
       "extractionState" : "manual",
@@ -19252,6 +19647,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "最大每小时绝缘数"
+          }
+        }
+      }
+    },
+    "Newest first, kept in memory only - cleared when the patch changes or the app restarts." : {
+      "comment" : "A description of the list of patch records.",
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nieuwste eerst, alleen in het geheugen bewaard – gewist als de patch wisselt of de app herstart."
+          }
+        }
+      }
+    },
+    "Newest first." : {
+      "comment" : "patch history: footer of the records",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nieuwste eerst."
           }
         }
       }
@@ -20248,6 +20666,17 @@
         }
       }
     },
+    "No longer tracked." : {
+      "comment" : "uncertain delivery status: its dose no longer tracked",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wordt niet meer gevolgd."
+          }
+        }
+      }
+    },
     "No patch" : {
       "comment" : "Status highlight when no patch is active.",
       "extractionState" : "manual",
@@ -20406,6 +20835,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "无贴泵"
+          }
+        }
+      }
+    },
+    "No patch is active. Activate a patch first." : {
+      "comment" : "MedtrumError no patch session runs",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Er is geen patch actief. Activeer eerst een patch."
+          }
+        }
+      }
+    },
+    "No records kept" : {
+      "comment" : "patch history: the patch has no record kept",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geen records bewaard"
+          }
+        }
+      }
+    },
+    "No records read yet" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nog geen records gelezen"
           }
         }
       }
@@ -20896,6 +21357,50 @@
         }
       }
     },
+    "Not counted until a status or its record shows that the patch ran it." : {
+      "comment" : "uncertain delivery status: temp basal not reported",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niet geteld tot een status of het record laat zien dat de patch hem gaf."
+          }
+        }
+      }
+    },
+    "Not counted: the patch never showed it running, but may have run it - %1$@ U/h for up to %2$@." : {
+      "comment" : "uncertain delivery status: temp basal never confirmed, not counted",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niet geteld: de patch liet hem nooit lopen zien, maar kan hem gegeven hebben – %1$@ E/u gedurende maximaal %2$@."
+          }
+        }
+      }
+    },
+    "Not counted: what it delivered is not known." : {
+      "comment" : "uncertain delivery status: an unknown temp basal, not counted",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niet geteld: onbekend wat er is afgegeven."
+          }
+        }
+      }
+    },
+    "Not while a bolus is running" : {
+      "comment" : "patch history: the fill stopped for a bolus",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niet tijdens een bolus"
+          }
+        }
+      }
+    },
     "Note" : {
       "localizations" : {
         "nl" : {
@@ -20908,6 +21413,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "注"
+          }
+        }
+      }
+    },
+    "Nothing more to read" : {
+      "comment" : "patch history: the fill read every missing record",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niets meer te lezen"
+          }
+        }
+      }
+    },
+    "Nothing reported yet" : {
+      "comment" : "A message displayed when the patch has not yet reported any records.",
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nog niets gemeld"
           }
         }
       }
@@ -21648,6 +22176,17 @@
         }
       }
     },
+    "Patch %@" : {
+      "comment" : "patch history: header with the patch id",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Patch %@"
+          }
+        }
+      }
+    },
     "Patch Activation" : {
       "comment" : "Patch activation header",
       "extractionState" : "manual",
@@ -22134,6 +22673,17 @@
         }
       }
     },
+    "Patch History" : {
+      "comment" : "header patch history",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Patchhistorie"
+          }
+        }
+      }
+    },
     "Patch ID" : {
       "comment" : "Text for patchId",
       "extractionState" : "manual",
@@ -22616,6 +23166,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "贴泵充盈中"
+          }
+        }
+      }
+    },
+    "Patch Records" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Patchrecords"
           }
         }
       }
@@ -24554,6 +25114,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "贴泵充盈中"
+          }
+        }
+      }
+    },
+    "Patch records" : {
+      "comment" : "A heading for the patch records.",
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Patchrecords"
           }
         }
       }
@@ -27596,6 +28168,39 @@
         }
       }
     },
+    "Read missing records" : {
+      "comment" : "patch history: button reading the missing records off the patch",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ontbrekende records lezen"
+          }
+        }
+      }
+    },
+    "Reading… %lld of %lld missing" : {
+      "comment" : "patch history: a fill of the missing records running",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lezen… %lld van %lld ontbrekende"
+          }
+        }
+      }
+    },
+    "Reads the missing records off the patch, %lld at a time, while this screen is open." : {
+      "comment" : "patch history: footer explaining the read of the missing records",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leest de ontbrekende records uit de patch, %lld tegelijk, zolang dit scherm open is."
+          }
+        }
+      }
+    },
     "Reconnect" : {
       "comment" : "reconnect to patch",
       "extractionState" : "manual",
@@ -27916,6 +28521,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "正在重新连接..."
+          }
+        }
+      }
+    },
+    "Record %lld could not be read" : {
+      "comment" : "patch history: a record number kept without its record",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Record %lld kon niet worden gelezen"
+          }
+        }
+      }
+    },
+    "Records" : {
+      "comment" : "patch history: header of the records",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Records"
           }
         }
       }
@@ -28418,6 +29045,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "现在就更换贴泵！"
+          }
+        }
+      }
+    },
+    "Reported to the host" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gemeld aan de app"
           }
         }
       }
@@ -30874,6 +31511,39 @@
         }
       }
     },
+    "Settled by the patch's record #%1$lld: %2$@ U delivered." : {
+      "comment" : "uncertain delivery status: settled by a numbered record",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afgehandeld via record #%1$lld van de patch: %2$@ E afgegeven."
+          }
+        }
+      }
+    },
+    "Settled by the patch's records: %@ U delivered." : {
+      "comment" : "uncertain delivery status: settled by records",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afgehandeld via de records van de patch: %@ E afgegeven."
+          }
+        }
+      }
+    },
+    "Share" : {
+      "comment" : "patch history: button sharing the patch's record file",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delen"
+          }
+        }
+      }
+    },
     "Share Medtrum patch logs" : {
       "comment" : "Share logs",
       "extractionState" : "manual",
@@ -31722,6 +32392,17 @@
         }
       }
     },
+    "Stop" : {
+      "comment" : "patch history: button stopping the read of the missing records",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop"
+          }
+        }
+      }
+    },
     "Stop Temp Basal" : {
       "comment" : "Stop temp basal",
       "extractionState" : "manual",
@@ -32042,6 +32723,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已停止"
+          }
+        }
+      }
+    },
+    "Stopping…" : {
+      "comment" : "patch history: a stopped fill finishing the page it reads",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stoppen…"
           }
         }
       }
@@ -33342,6 +34034,18 @@
         }
       }
     },
+    "Sync" : {
+      "comment" : "A section of the PumpRecordsView that shows the sync state.",
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Synchroniseren"
+          }
+        }
+      }
+    },
     "Sync Patch Data" : {
       "comment" : "sync pump",
       "extractionState" : "manual",
@@ -33666,6 +34370,126 @@
         }
       }
     },
+    "Temp basal of %1$@ U/h (%2$@)" : {
+      "comment" : "uncertain delivery notice: the temp basal, and when",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tijdelijke basaal van %1$@ E/u (%2$@)"
+          }
+        }
+      }
+    },
+    "The app did not save the pump state in time: nothing was sent to the patch" : {
+      "comment" : "MedtrumError state not saved",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De app heeft de pompstatus niet op tijd bewaard: er is niets naar de patch gestuurd"
+          }
+        }
+      }
+    },
+    "The app did not save the pump state in time: the running temp basal was cancelled, the new one was not sent" : {
+      "comment" : "MedtrumError state not saved after the temp basal was cancelled",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De app heeft de pompstatus niet op tijd bewaard: de lopende tijdelijke basaal is geannuleerd, de nieuwe is niet verstuurd"
+          }
+        }
+      }
+    },
+    "The app was restarted while the command was out." : {
+      "comment" : "uncertain delivery cause: app restarted",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De app is herstart terwijl de opdracht onderweg was."
+          }
+        }
+      }
+    },
+    "The bolus of %1$@ U has not moved past %2$@ U for %3$lld s, while the patch keeps answering. Possible occlusion: the insulin may not be going in, though the patch counts it. Check the infusion site and your glucose." : {
+      "comment" : "Body bolus stalled notification (bolus size, delivered so far, seconds without progress)",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De bolus van %1$@ E komt al %3$lld s niet verder dan %2$@ E, terwijl de patch blijft antwoorden. Mogelijke verstopping: de insuline gaat er misschien niet in, al telt de patch hem wel. Controleer de infuusplek en je glucose."
+          }
+        }
+      }
+    },
+    "The bolus stalled: no progress for %lld s while the patch kept answering. Possible occlusion: the patch counts the insulin whether it went in or not." : {
+      "comment" : "uncertain delivery cause: a bolus that stalled (longest time without progress in seconds)",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De bolus liep vast: %lld s geen voortgang terwijl de patch bleef antwoorden. Mogelijke verstopping: de patch telt de insuline, of die er nu in is gegaan of niet."
+          }
+        }
+      }
+    },
+    "The cancel did not stop it: the patch kept running it." : {
+      "comment" : "uncertain delivery status: settled cancel, its temp basal shown still running after it",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Het annuleren heeft hem niet gestopt: de patch bleef hem geven."
+          }
+        }
+      }
+    },
+    "The end of the bolus was not seen." : {
+      "comment" : "uncertain delivery cause: end not seen",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Het einde van de bolus is niet gezien."
+          }
+        }
+      }
+    },
+    "The patch changed" : {
+      "comment" : "patch history: the fill stopped as the patch changed",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De patch is gewisseld"
+          }
+        }
+      }
+    },
+    "The patch did not answer the command for a bolus of %@ U, and its records do not show it. The full amount was counted as delivered." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De patch antwoordde niet op de opdracht voor een bolus van %@ E en de records laten hem niet zien. De volledige hoeveelheid is als afgegeven geteld."
+          }
+        }
+      }
+    },
+    "The patch did not confirm the command." : {
+      "comment" : "uncertain delivery cause: unconfirmed",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De patch heeft de opdracht niet bevestigd."
+          }
+        }
+      }
+    },
     "The patch is intended to be used for only 3 days and 8 hours. Exceeding this time may cause the patch to become unreliable. This is NOT recommended. Consider using normal lifetime. Please be aware that new firmware in the latest generation of pump bases may block bolus commands after 5 days (120 hours)." : {
       "comment" : "warning body",
       "extractionState" : "manual",
@@ -33828,6 +34652,93 @@
         }
       }
     },
+    "The patch ran it. Final once its record is read." : {
+      "comment" : "uncertain delivery status: awaiting record",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De patch heeft hem gegeven. Definitief zodra het record is gelezen."
+          }
+        }
+      }
+    },
+    "The patch session ended before the patch told how much of the bolus of %@ U it delivered. The full amount was counted as delivered." : {
+      "comment" : "Body bolus counted as delivered at the patch session end notification",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De patchsessie eindigde voordat de patch meldde hoeveel van de bolus van %@ E hij heeft afgegeven. De volledige hoeveelheid is als afgegeven geteld."
+          }
+        }
+      }
+    },
+    "The patch session ended during the bolus." : {
+      "comment" : "uncertain delivery cause: the patch session ended",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De patchsessie eindigde tijdens de bolus."
+          }
+        }
+      }
+    },
+    "The patch will go back to your scheduled basal rate." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De patch gaat terug naar je geplande basaalsnelheid."
+          }
+        }
+      }
+    },
+    "The patch's records show %1$@ U delivered by the bolus at %2$@, the app counted %3$@ U. Add the %4$@ U missing manually." : {
+      "comment" : "Body bolus under-counted notification",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volgens de records van de patch gaf de bolus om %2$@ %1$@ E af, de app telde %3$@ E. Voeg de ontbrekende %4$@ E handmatig toe."
+          }
+        }
+      }
+    },
+    "The patch's records show %1$@ U delivered by the bolus at %2$@, the app counted %3$@ U. Insulin on board is overstated by %4$@ U." : {
+      "comment" : "Body bolus over-counted notification",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volgens de records van de patch gaf de bolus om %2$@ %1$@ E af, de app telde %3$@ E. De actieve insuline is %4$@ E te hoog."
+          }
+        }
+      }
+    },
+    "The patch's records show a bolus of %1$@ U delivered at %2$@ that is not in the app. Add it manually." : {
+      "comment" : "Body bolus not counted notification",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De records van de patch tonen een bolus van %1$@ E om %2$@ die niet in de app staat. Voeg hem handmatig toe."
+          }
+        }
+      }
+    },
+    "The patch's records show it never ran: 0 U." : {
+      "comment" : "uncertain delivery status: never ran",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De records van de patch laten zien dat hij nooit liep: 0 E."
+          }
+        }
+      }
+    },
     "The pump beeps 4 times. Check that the serial number on the pump base matches the one in the pump base settings." : {
       "localizations" : {
         "nl" : {
@@ -33840,6 +34751,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "主控泵发出 4 声蜂鸣。请核对主控泵上的序列号，与主控泵设置页面内的序列号保持一致。"
+          }
+        }
+      }
+    },
+    "The pump is busy — try again in a moment" : {
+      "comment" : "patch history: the fill gave way to another command",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De pomp is bezig – probeer het zo opnieuw"
+          }
+        }
+      }
+    },
+    "The temp basal ended. Final once its record is read." : {
+      "comment" : "uncertain delivery status: cancelled temp basal awaiting record",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De tijdelijke basaal is beëindigd. Definitief zodra het record is gelezen."
           }
         }
       }
@@ -34812,6 +35745,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "U/hr"
+          }
+        }
+      }
+    },
+    "Uncertain delivery" : {
+      "comment" : "title for the uncertain delivery notice",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Onzekere afgifte"
           }
         }
       }
@@ -35832,6 +36776,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "欢迎使用"
+          }
+        }
+      }
+    },
+    "What the driver currently believes is being delivered, and the finished doses still waiting on their record." : {
+      "comment" : "A description of the list of doses that the pump has reported.",
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wat de driver denkt dat er nu wordt afgegeven, en de afgeronde doses die nog op hun record wachten."
           }
         }
       }
@@ -38298,6 +39254,18 @@
         }
       }
     },
+    "final" : {
+      "comment" : "A label for a dose that has been sent to the pump.",
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "definitief"
+          }
+        }
+      }
+    },
     "h" : {
       "comment" : "Hour unit",
       "extractionState" : "manual",
@@ -39266,6 +40234,44 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "分钟"
+          }
+        }
+      }
+    },
+    "mutable" : {
+      "comment" : "A label that indicates a dose is editable.",
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "wijzigbaar"
+          }
+        }
+      }
+    },
+    "report %lld/%lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "report %1$lld/%2$lld"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "melding %lld/%lld"
+          }
+        }
+      }
+    },
+    "×%lld" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "×%lld"
           }
         }
       }

@@ -53,160 +53,186 @@ struct MedtrumKitSettings: View {
         )
     }
 
-    var body: some View {
-        elaraBody.elaraListBackground()
+    var stopTempBasalSheet: ActionSheet {
+        ActionSheet(
+            title: Text("Stop Temp Basal", comment: "Title for stop temp basal action"),
+            message: Text(
+                "The patch will go back to your scheduled basal rate.",
+                comment: "Message for stop temp basal action"
+            ),
+            buttons: [
+                .destructive(Text("Stop Temp Basal", comment: "Stop temp basal")) {
+                    self.viewModel.stopTempBasal()
+                },
+                .cancel(Text("Cancel", comment: "button cancel"))
+            ]
+        )
     }
 
-    @ViewBuilder private var elaraBody: some View {
-        List {
-            Group {
-                Section {
-                    VStack {
-                        PumpImage(is300u: viewModel.is300u)
-                        patchLifecycle
-                    }
+    private var uncertainDeliveries: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Uncertain delivery", comment: "title for the uncertain delivery notice")
+                .font(Font.subheadline.weight(.bold))
 
-                    if viewModel.patchLifecycleState != .noPatch && viewModel.patchLifecycleState != .expired {
-                        HStack(alignment: .top) {
-                            deliveryStatus
-                            Spacer()
-                            reservoirStatus
-                        }
-                        .padding(.bottom, 5)
-                    }
-
-                    if viewModel.showPumpTimeSyncWarning {
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text("Time Change Detected", comment: "title for time change detected notice")
-                                .font(Font.subheadline.weight(.bold))
-                            Text(
-                                "The time on your pump is different from the current time. Your pump’s time controls your scheduled therapy settings. Scroll down to Pump Time row to review the time difference and configure your pump.",
-                                comment: "description for time change detected notice"
-                            )
-                            .font(Font.footnote.weight(.semibold))
-                        }.padding(.vertical, 8)
-                    }
-
-                    if viewModel.patchLifecycleState == .gracePeriod {
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text(String(format: String(
-                                localized: "Change your Patch now. Insulin delivery will stop in %@ or when no more insulin remains.",
-                                comment: "description for grace period notice"
-                            ), viewModel.patchGraceTimeout))
-                                .font(Font.footnote.weight(.semibold))
-                        }.padding(.vertical, 8)
-                    }
-
-                    if viewModel.patchState == .hourlyMaxSuspended {
-                        VStack(alignment: .leading, spacing: 6) {
-                            Text("Alert: Hourly max insulin", comment: "title hourlyMaxSuspended")
-                                .font(Font.footnote.weight(.semibold))
-                            Text(
-                                String(
-                                    format: String(
-                                        localized:
-                                        "Patch is suspended. Limit of %lld U exceeded. If you increase the limit, you can clear the alert now. If you wait, patch will resume when enough time passes.",
-                                        comment: "description dailyMaxSuspended"
-                                    ),
-                                    viewModel.hourlyLimit
-                                )
-                            )
+            ForEach(viewModel.uncertainDeliveries) { notice in
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(notice.title)
+                        .font(Font.footnote.weight(.semibold))
+                    Text(notice.cause)
+                        .font(.footnote)
+                    Text(notice.status)
+                        .font(.footnote)
+                        .foregroundColor(notice.isUncertain ? .orange : .secondary)
+                    if let advice = notice.advice {
+                        Text(advice)
                             .font(.footnote)
-                            .padding(.bottom, 4)
-
-                            Button {
-                                viewModel.clearAlert(AlertType.hourly)
-                            } label: {
-                                Text("Clear alert", comment: "")
-                                    .font(.title3)
-                                    .frame(maxWidth: .infinity)
-                            }
-                            .buttonStyle(.bordered)
-                            .disabled(viewModel.isClearingAlert)
-
-                        }.padding(.vertical, 8)
-                    }
-
-                    if viewModel.patchState == .dailyMaxSuspended {
-                        VStack(alignment: .leading, spacing: 6) {
-                            Text("Alert: Daily max insulin", comment: "title dailyMaxSuspended")
-                                .font(Font.footnote.weight(.semibold))
-                            Text(
-                                String(
-                                    format: String(
-                                        localized:
-                                        "Patch is suspended. Limit of %lld U exceeded. If you increase the limit, you can clear the alert now. If you wait, patch will resume when enough time passes.",
-                                        comment: "description dailyMaxSuspended"
-                                    ),
-                                    viewModel.dailyLimit
-                                )
-                            )
-                            .font(.footnote)
-                            .padding(.bottom, 4)
-
-                            Button {
-                                viewModel.clearAlert(AlertType.daily)
-                            } label: {
-                                Text("Clear alert", comment: "")
-                                    .font(.title3)
-                                    .frame(maxWidth: .infinity)
-                            }
-                            .buttonStyle(.bordered)
-                            .disabled(viewModel.isClearingAlert)
-                        }.padding(.vertical, 8)
                     }
                 }
+                .fixedSize(horizontal: false, vertical: true)
+            }
 
-                Section {
-                    if viewModel.patchLifecycleState != .noPatch {
-                        if viewModel.patchLifecycleState != .fault {
-                            Button(action: {
-                                viewModel.suspendResumeButtonPressed()
-                            }) {
-                                HStack {
-                                    if viewModel.basalType == .suspend {
-                                        Text("Resume Insulin Delivery", comment: "Resume patch")
-                                    } else {
-                                        Text("Suspend Insulin Delivery", comment: "Suspend patch")
-                                    }
-                                    Spacer()
-                                    if viewModel.isUpdatingSuspend {
-                                        ActivityIndicator()
-                                    }
-                                }
-                            }
-                            .disabled(
-                                viewModel.isUpdatingPumpState || viewModel.isUpdatingTempBasal || viewModel
-                                    .isUpdatingSuspend || viewModel.isClearingAlert
+            HStack {
+                Button {
+                    viewModel.toPumpRecords()
+                } label: {
+                    Text("Patch Records")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.bordered)
+
+                if viewModel.uncertainDeliveries.contains(where: \.isSettled) {
+                    Button {
+                        viewModel.clearSettledUncertainDeliveries()
+                    } label: {
+                        Text("Clear settled", comment: "button clearing the settled uncertain deliveries")
+                            .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.bordered)
+                }
+            }
+            .padding(.top, 4)
+        }
+        .padding(.vertical, 8)
+    }
+
+    var body: some View {
+        List {
+            Group {
+            Section {
+                VStack {
+                    PumpImage(is300u: viewModel.is300u)
+                    patchLifecycle
+                }
+
+                if viewModel.patchLifecycleState != .noPatch && viewModel.patchLifecycleState != .expired {
+                    HStack(alignment: .top) {
+                        deliveryStatus
+                        Spacer()
+                        reservoirStatus
+                    }
+                    .padding(.bottom, 5)
+                }
+
+                if viewModel.showPumpTimeSyncWarning {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("Time Change Detected", comment: "title for time change detected notice")
+                            .font(Font.subheadline.weight(.bold))
+                        Text(
+                            "The time on your pump is different from the current time. Your pump’s time controls your scheduled therapy settings. Scroll down to Pump Time row to review the time difference and configure your pump.",
+                            comment: "description for time change detected notice"
+                        )
+                        .font(Font.footnote.weight(.semibold))
+                    }.padding(.vertical, 8)
+                }
+
+                if viewModel.patchLifecycleState == .gracePeriod {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(String(format: String(
+                            localized: "Change your Patch now. Insulin delivery will stop in %@ or when no more insulin remains.",
+                            comment: "description for grace period notice"
+                        ), viewModel.patchGraceTimeout))
+                            .font(Font.footnote.weight(.semibold))
+                    }.padding(.vertical, 8)
+                }
+
+                if viewModel.patchState == .hourlyMaxSuspended {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text("Alert: Hourly max insulin", comment: "title hourlyMaxSuspended")
+                            .font(Font.footnote.weight(.semibold))
+                        Text(
+                            String(
+                                format: String(
+                                    localized:
+                                    "Patch is suspended. Limit of %lld U exceeded. If you increase the limit, you can clear the alert now. If you wait, patch will resume when enough time passes.",
+                                    comment: "description dailyMaxSuspended"
+                                ),
+                                viewModel.hourlyLimit
                             )
-                            .actionSheet(isPresented: $viewModel.showingSuspendPicker) {
-                                suspendSheet
-                            }
-                        }
+                        )
+                        .font(.footnote)
+                        .padding(.bottom, 4)
 
-                        if viewModel.basalType == .tempBasal {
-                            Button(action: {
-                                viewModel.stopTempBasal()
-                            }) {
-                                HStack {
-                                    Text("Stop Temp Basal", comment: "Stop temp basal")
-                                    Spacer()
-                                    if viewModel.isUpdatingTempBasal {
-                                        ActivityIndicator()
-                                    }
-                                }
-                            }
-                            .disabled(
-                                viewModel.isUpdatingPumpState || viewModel.isUpdatingTempBasal || viewModel
-                                    .isUpdatingSuspend || viewModel.isClearingAlert
+                        Button {
+                            viewModel.clearAlert(AlertType.hourly)
+                        } label: {
+                            Text("Clear alert", comment: "")
+                                .font(.title3)
+                                .frame(maxWidth: .infinity)
+                        }
+                        .buttonStyle(.bordered)
+                        .disabled(viewModel.isClearingAlert)
+
+                    }.padding(.vertical, 8)
+                }
+
+                if viewModel.patchState == .dailyMaxSuspended {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text("Alert: Daily max insulin", comment: "title dailyMaxSuspended")
+                            .font(Font.footnote.weight(.semibold))
+                        Text(
+                            String(
+                                format: String(
+                                    localized:
+                                    "Patch is suspended. Limit of %lld U exceeded. If you increase the limit, you can clear the alert now. If you wait, patch will resume when enough time passes.",
+                                    comment: "description dailyMaxSuspended"
+                                ),
+                                viewModel.dailyLimit
                             )
-                        }
+                        )
+                        .font(.footnote)
+                        .padding(.bottom, 4)
 
-                        Button(action: { viewModel.syncData() }) {
+                        Button {
+                            viewModel.clearAlert(AlertType.daily)
+                        } label: {
+                            Text("Clear alert", comment: "")
+                                .font(.title3)
+                                .frame(maxWidth: .infinity)
+                        }
+                        .buttonStyle(.bordered)
+                        .disabled(viewModel.isClearingAlert)
+                    }.padding(.vertical, 8)
+                }
+
+                if !viewModel.uncertainDeliveries.isEmpty {
+                    uncertainDeliveries
+                }
+            }
+
+            Section {
+                if viewModel.patchLifecycleState != .noPatch {
+                    if viewModel.patchLifecycleState != .fault {
+                        Button(action: {
+                            viewModel.suspendResumeButtonPressed()
+                        }) {
                             HStack {
-                                Text("Sync Patch Data", comment: "sync pump")
+                                if viewModel.basalType == .suspend {
+                                    Text("Resume Insulin Delivery", comment: "Resume patch")
+                                } else {
+                                    Text("Suspend Insulin Delivery", comment: "Suspend patch")
+                                }
                                 Spacer()
-                                if viewModel.isUpdatingPumpState {
+                                if viewModel.isUpdatingSuspend {
                                     ActivityIndicator()
                                 }
                             }
@@ -215,141 +241,192 @@ struct MedtrumKitSettings: View {
                             viewModel.isUpdatingPumpState || viewModel.isUpdatingTempBasal || viewModel
                                 .isUpdatingSuspend || viewModel.isClearingAlert
                         )
+                        .actionSheet(isPresented: $viewModel.showingSuspendPicker) {
+                            suspendSheet
+                        }
+                    }
 
-                        if !viewModel.tempBasalManual, viewModel.patchLifecycleState != .fault {
-                            Button(action: { viewModel.toTempBasal() }) {
-                                HStack {
-                                    Text("Manual Temp Basal", comment: "sync pump")
-                                    Spacer()
-                                    Image(systemName: "chevron.right")
-                                        .font(.system(size: UIFont.systemFontSize, weight: .bold))
-                                        .foregroundStyle(.secondary)
-                                }
+                    Button(action: {
+                        viewModel.showingStopTempBasalConfirmation = true
+                    }) {
+                        HStack {
+                            Text("Stop Temp Basal", comment: "Stop temp basal")
+                            Spacer()
+                            if viewModel.isUpdatingTempBasal {
+                                ActivityIndicator()
                             }
                         }
+                    }
+                    .disabled(
+                        viewModel.basalType != .tempBasal || viewModel.isUpdatingPumpState || viewModel
+                            .isUpdatingTempBasal || viewModel.isUpdatingSuspend || viewModel.isClearingAlert
+                    )
+                    .actionSheet(isPresented: $viewModel.showingStopTempBasalConfirmation) {
+                        stopTempBasalSheet
+                    }
 
-                        if viewModel.patchState.isAwaitingActivation {
-                            Button(action: { viewModel.toPumpActivation() }) {
-                                HStack {
-                                    Text("Activate Patch", comment: "label for activate patch")
-                                    Spacer()
-                                    Image(systemName: "chevron.right")
-                                        .font(.system(size: UIFont.systemFontSize, weight: .bold))
-                                        .opacity(0.35)
-                                        .foregroundStyle(.secondary)
-                                }
+                    Button(action: { viewModel.syncData() }) {
+                        HStack {
+                            Text("Sync Patch Data", comment: "sync pump")
+                            Spacer()
+                            if viewModel.isUpdatingPumpState {
+                                ActivityIndicator()
                             }
                         }
+                    }
+                    .disabled(
+                        viewModel.isUpdatingPumpState || viewModel.isUpdatingTempBasal || viewModel
+                            .isUpdatingSuspend || viewModel.isClearingAlert
+                    )
 
-                        Button(action: { viewModel.checkConnection() }) {
+                    if !viewModel.tempBasalManual, viewModel.patchLifecycleState != .fault {
+                        Button(action: { viewModel.toTempBasal() }) {
                             HStack {
-                                if viewModel.isConnected {
-                                    Text("Disconnect", comment: "disconnect from patch")
-                                } else {
-                                    Text("Reconnect", comment: "reconnect to patch")
-                                }
-                                Spacer()
-                                if viewModel.isReconnecting {
-                                    ActivityIndicator()
-                                }
-                            }
-                        }
-
-                        Button(action: { viewModel.deactivatePatchAction() }) {
-                            HStack {
-                                Text("Deactivate Patch", comment: "deactivate patch")
-                                    .foregroundStyle(.pink)
+                                Text("Manual Temp Basal", comment: "sync pump")
                                 Spacer()
                                 Image(systemName: "chevron.right")
                                     .font(.system(size: UIFont.systemFontSize, weight: .bold))
-                                    .opacity(0.5)
-                                    .foregroundColor(.pink)
+                                    .foregroundStyle(.secondary)
                             }
                         }
+                    }
 
-                        HStack {
-                            Text("Patch State", comment: "Text for patch state")
-                                .foregroundColor(Color.primary)
-                            Spacer()
-                            Text(viewModel.patchStateString)
-                                .foregroundColor(.secondary)
+                    if viewModel.showsActivatePatch {
+                        Button(action: { viewModel.toPumpActivation() }) {
+                            HStack {
+                                Text("Activate Patch", comment: "label for activate patch")
+                                Spacer()
+                                Image(systemName: "chevron.right")
+                                    .font(.system(size: UIFont.systemFontSize, weight: .bold))
+                                    .opacity(0.35)
+                                    .foregroundStyle(.secondary)
+                            }
                         }
+                    }
 
+                    Button(action: { viewModel.checkConnection() }) {
                         HStack {
-                            Text("Last Sync", comment: "Text for last sync")
-                                .foregroundColor(Color.primary)
-                            Spacer()
-                            if viewModel.patchLifecycleState != .noPatch {
-                                Text(viewModel.dateFormatter.string(from: viewModel.lastSync))
-                                    .foregroundColor(.secondary)
+                            if viewModel.isConnected {
+                                Text("Disconnect", comment: "disconnect from patch")
                             } else {
-                                Text("-")
-                                    .foregroundColor(.secondary)
+                                Text("Reconnect", comment: "reconnect to patch")
                             }
-                        }
-
-                        HStack {
-                            Text("Status", comment: "Text for status")
-                                .foregroundColor(Color.primary)
                             Spacer()
-                            HStack(spacing: 10) {
-                                connectionStatusText
-                                connectionStatusIcon
-                            }
-                        }
-                    } else {
-                        Button(action: { viewModel.activatePatchAction() }) {
-                            HStack {
-                                Text("Activate Patch", comment: "activate patch")
-                                Spacer()
-                                Image(systemName: "chevron.right")
-                                    .font(.system(size: UIFont.systemFontSize, weight: .bold))
-                                    .opacity(0.5)
+                            if viewModel.isReconnecting {
+                                ActivityIndicator()
                             }
                         }
                     }
-                }
 
-                Section {
+                    Button(action: { viewModel.deactivatePatchAction() }) {
+                        HStack {
+                            Text("Deactivate Patch", comment: "deactivate patch")
+                                .foregroundStyle(.pink)
+                            Spacer()
+                            Image(systemName: "chevron.right")
+                                .font(.system(size: UIFont.systemFontSize, weight: .bold))
+                                .opacity(0.5)
+                                .foregroundColor(.pink)
+                        }
+                    }
+
                     HStack {
-                        Text("Insulin Type", comment: "Text for selecting insulin type")
+                        Text("Patch State", comment: "Text for patch state")
                             .foregroundColor(Color.primary)
                         Spacer()
-                        Text(viewModel.insulinType.brandName)
+                        Text(viewModel.patchStateString)
                             .foregroundColor(.secondary)
-                            .padding(.trailing, 3)
-                        Image(systemName: "chevron.right")
-                            .font(.system(size: UIFont.systemFontSize, weight: .medium))
-                            .opacity(0.3)
-                    }
-                    .contentShape(Rectangle())
-                    .onTapGesture {
-                        viewModel.toInsulinType()
                     }
 
                     HStack {
-                        Text("Patch Settings", comment: "Text for patch settings view")
-                            .foregroundColor(Color.primary)
-                        Spacer()
-                        Image(systemName: "chevron.right")
-                            .font(.system(size: UIFont.systemFontSize, weight: .medium))
-                            .opacity(0.3)
-                    }
-                    .contentShape(Rectangle())
-                    .onTapGesture {
-                        viewModel.toSettings()
-                    }
-                } header: {
-                    Text("Configuration", comment: "Configuration section")
-                }
-
-                Section {
-                    HStack {
-                        Text("Cannula Age", comment: "Text for cannula age (CAGE)")
+                        Text("Last Sync", comment: "Text for last sync")
                             .foregroundColor(Color.primary)
                         Spacer()
                         if viewModel.patchLifecycleState != .noPatch {
-                            Text(viewModel.patchLifetime)
+                            Text(viewModel.dateFormatter.string(from: viewModel.lastSync))
+                                .foregroundColor(.secondary)
+                        } else {
+                            Text("-")
+                                .foregroundColor(.secondary)
+                        }
+                    }
+
+                    HStack {
+                        Text("Status", comment: "Text for status")
+                            .foregroundColor(Color.primary)
+                        Spacer()
+                        HStack(spacing: 10) {
+                            connectionStatusText
+                            connectionStatusIcon
+                        }
+                    }
+                } else {
+                    Button(action: { viewModel.activatePatchPressed() }) {
+                        HStack {
+                            Text("Activate Patch", comment: "activate patch")
+                            Spacer()
+                            Image(systemName: "chevron.right")
+                                .font(.system(size: UIFont.systemFontSize, weight: .bold))
+                                .opacity(0.5)
+                        }
+                    }
+                }
+            }
+
+            Section {
+                HStack {
+                    Text("Insulin Type", comment: "Text for selecting insulin type")
+                        .foregroundColor(Color.primary)
+                    Spacer()
+                    Text(viewModel.insulinType.brandName)
+                        .foregroundColor(.secondary)
+                        .padding(.trailing, 3)
+                    Image(systemName: "chevron.right")
+                        .font(.system(size: UIFont.systemFontSize, weight: .medium))
+                        .opacity(0.3)
+                }
+                .contentShape(Rectangle())
+                .onTapGesture {
+                    viewModel.toInsulinType()
+                }
+
+                HStack {
+                    Text("Patch Settings", comment: "Text for patch settings view")
+                        .foregroundColor(Color.primary)
+                    Spacer()
+                    Image(systemName: "chevron.right")
+                        .font(.system(size: UIFont.systemFontSize, weight: .medium))
+                        .opacity(0.3)
+                }
+                .contentShape(Rectangle())
+                .onTapGesture {
+                    viewModel.toSettings()
+                }
+            } header: {
+                Text("Configuration", comment: "Configuration section")
+            }
+
+            Section {
+                HStack {
+                    Text("Cannula Age", comment: "Text for cannula age (CAGE)")
+                        .foregroundColor(Color.primary)
+                    Spacer()
+                    if viewModel.patchLifecycleState != .noPatch {
+                        Text(viewModel.patchLifetime)
+                            .foregroundColor(.secondary)
+                            .multilineTextAlignment(.trailing)
+                    } else {
+                        Text("-")
+                            .foregroundColor(.secondary)
+                    }
+                }
+                if let activatedAt = viewModel.patchActivatedAt {
+                    HStack {
+                        Text("Activation", comment: "Text for activatedAt")
+                            .foregroundColor(Color.primary)
+                        Spacer()
+                        if viewModel.patchLifecycleState != .noPatch {
+                            Text(viewModel.dateTimeFormatter.string(from: activatedAt))
                                 .foregroundColor(.secondary)
                                 .multilineTextAlignment(.trailing)
                         } else {
@@ -357,149 +434,145 @@ struct MedtrumKitSettings: View {
                                 .foregroundColor(.secondary)
                         }
                     }
-                    if let activatedAt = viewModel.patchActivatedAt {
-                        HStack {
-                            Text("Activation", comment: "Text for activatedAt")
-                                .foregroundColor(Color.primary)
-                            Spacer()
-                            if viewModel.patchLifecycleState != .noPatch {
-                                Text(viewModel.dateTimeFormatter.string(from: activatedAt))
-                                    .foregroundColor(.secondary)
-                                    .multilineTextAlignment(.trailing)
-                            } else {
-                                Text("-")
-                                    .foregroundColor(.secondary)
-                            }
-                        }
-                    }
-                    if let gracePeriodFrom = viewModel.patchGracePeriodFrom {
-                        HStack {
-                            Text("Expiration", comment: "Text for expiresAt")
-                                .foregroundColor(Color.primary)
-                            Spacer()
-                            if viewModel.patchLifecycleState != .noPatch {
-                                Text(viewModel.dateTimeFormatter.string(from: gracePeriodFrom))
-                                    .foregroundColor(.secondary)
-                                    .multilineTextAlignment(.trailing)
-                            } else {
-                                Text("-")
-                                    .foregroundColor(.secondary)
-                            }
-                        }
-                    }
-                    if let expiresAt = viewModel.patchExpiresAt {
-                        HStack {
-                            Text("No Delivery", comment: "Text for expiresAt")
-                                .foregroundColor(Color.primary)
-                            Spacer()
-                            if viewModel.patchLifecycleState != .noPatch {
-                                Text(viewModel.dateTimeFormatter.string(from: expiresAt))
-                                    .foregroundColor(.secondary)
-                                    .multilineTextAlignment(.trailing)
-                            } else {
-                                Text("-")
-                                    .foregroundColor(.secondary)
-                            }
-                        }
-                    }
+                }
+                if let gracePeriodFrom = viewModel.patchGracePeriodFrom {
                     HStack {
-                        Text("Patch Details", comment: "header patch details")
+                        Text("Expiration", comment: "Text for expiresAt")
                             .foregroundColor(Color.primary)
                         Spacer()
+                        if viewModel.patchLifecycleState != .noPatch {
+                            Text(viewModel.dateTimeFormatter.string(from: gracePeriodFrom))
+                                .foregroundColor(.secondary)
+                                .multilineTextAlignment(.trailing)
+                        } else {
+                            Text("-")
+                                .foregroundColor(.secondary)
+                        }
+                    }
+                }
+                if let expiresAt = viewModel.patchExpiresAt {
+                    HStack {
+                        Text("No Delivery", comment: "Text for expiresAt")
+                            .foregroundColor(Color.primary)
+                        Spacer()
+                        if viewModel.patchLifecycleState != .noPatch {
+                            Text(viewModel.dateTimeFormatter.string(from: expiresAt))
+                                .foregroundColor(.secondary)
+                                .multilineTextAlignment(.trailing)
+                        } else {
+                            Text("-")
+                                .foregroundColor(.secondary)
+                        }
+                    }
+                }
+                HStack {
+                    Text("Patch Details", comment: "header patch details")
+                        .foregroundColor(Color.primary)
+                    Spacer()
+                    Image(systemName: "chevron.right")
+                        .font(.system(size: UIFont.systemFontSize, weight: .medium))
+                        .opacity(0.3)
+                }
+                .contentShape(Rectangle())
+                .onTapGesture {
+                    viewModel.toPatchDetails()
+                }
+                HStack {
+                    Text("Previous Patch Details", comment: "header patch details")
+                        .foregroundColor(Color.primary)
+                    Spacer()
+                    if viewModel.hasPreviousPatch {
                         Image(systemName: "chevron.right")
                             .font(.system(size: UIFont.systemFontSize, weight: .medium))
                             .opacity(0.3)
+                    } else {
+                        Text("-")
+                            .foregroundStyle(.secondary)
                     }
-                    .contentShape(Rectangle())
-                    .onTapGesture {
-                        viewModel.toPatchDetails()
+                }
+                .contentShape(Rectangle())
+                .onTapGesture {
+                    if viewModel.hasPreviousPatch {
+                        viewModel.toPreviousPatchDetails()
                     }
+                }
+
+                HStack {
+                    Text("Patch Records")
+                        .foregroundColor(Color.primary)
+                    Spacer()
+                    Image(systemName: "chevron.right")
+                        .font(.system(size: UIFont.systemFontSize, weight: .medium))
+                        .opacity(0.3)
+                }
+                .contentShape(Rectangle())
+                .onTapGesture {
+                    viewModel.toPumpRecords()
+                }
+
+            } header: {
+                Text("Information", comment: "The title for patch/pump information")
+            }
+
+            Section {
+                HStack {
+                    Text("Patch Time", comment: "Text for pump time")
+                        .foregroundColor(Color.primary)
+                    Spacer()
+                    if viewModel.showPumpTimeSyncWarning {
+                        Image(systemName: "clock.fill")
+                            .foregroundColor(guidanceColors.warning)
+                    }
+                    Text(String(viewModel.dateFormatter.string(from: viewModel.pumpTime)))
+                        .foregroundColor(viewModel.showPumpTimeSyncWarning ? guidanceColors.warning : .secondary)
+                }
+                HStack {
+                    Text("Checked at", comment: "Text for pump time synced at")
+                        .foregroundColor(Color.primary)
+                    Spacer()
+                    Text(String(viewModel.dateFormatter.string(from: viewModel.pumpTimeSyncedAt)))
+                        .foregroundColor(.secondary)
+                }
+
+                Button(action: {
+                    showingTimeSyncConfirmation = true
+                }) {
                     HStack {
-                        Text("Previous Patch Details", comment: "header patch details")
-                            .foregroundColor(Color.primary)
+                        Text("Manually sync Pump time", comment: "Label for syncing the time on the pump")
                         Spacer()
-                        if viewModel.hasPreviousPatch {
-                            Image(systemName: "chevron.right")
-                                .font(.system(size: UIFont.systemFontSize, weight: .medium))
-                                .opacity(0.3)
-                        } else {
-                            Text("-")
-                                .foregroundStyle(.secondary)
+                        if viewModel.isUpdatingPumpState {
+                            ActivityIndicator()
                         }
                     }
-                    .contentShape(Rectangle())
-                    .onTapGesture {
-                        if viewModel.hasPreviousPatch {
-                            viewModel.toPreviousPatchDetails()
-                        }
-                    }
-
-                } header: {
-                    Text("Information", comment: "The title for patch/pump information")
                 }
-
-                Section {
-                    HStack {
-                        Text("Patch Time", comment: "Text for pump time")
-                            .foregroundColor(Color.primary)
-                        Spacer()
-                        if viewModel.showPumpTimeSyncWarning {
-                            Image(systemName: "clock.fill")
-                                .foregroundColor(guidanceColors.warning)
-                        }
-                        Text(String(viewModel.dateFormatter.string(from: viewModel.pumpTime)))
-                            .foregroundColor(viewModel.showPumpTimeSyncWarning ? guidanceColors.warning : .secondary)
-                    }
-                    HStack {
-                        Text("Checked at", comment: "Text for pump time synced at")
-                            .foregroundColor(Color.primary)
-                        Spacer()
-                        Text(String(viewModel.dateFormatter.string(from: viewModel.pumpTimeSyncedAt)))
-                            .foregroundColor(.secondary)
-                    }
-
-                    Button(action: {
-                        showingTimeSyncConfirmation = true
-                    }) {
-                        HStack {
-                            Text("Manually sync Pump time", comment: "Label for syncing the time on the pump")
-                            Spacer()
-                            if viewModel.isUpdatingPumpState {
-                                ActivityIndicator()
-                            }
-                        }
-                    }
-                    .disabled(viewModel.isUpdatingPumpState || viewModel.patchLifecycleState == .noPatch)
-                    .foregroundColor(.accentColor)
-                    .actionSheet(isPresented: $showingTimeSyncConfirmation) {
-                        syncPumpTime
-                    }
+                .disabled(viewModel.isUpdatingPumpState || viewModel.patchLifecycleState == .noPatch)
+                .foregroundColor(.accentColor)
+                .actionSheet(isPresented: $showingTimeSyncConfirmation) {
+                    syncPumpTime
                 }
-                header: {
-                    Text("Patch Time", comment: "The title for patch time")
-                }
+            }
+            header: {
+                Text("Patch Time", comment: "The title for patch time")
+            }
 
-                Section {
-                    Toggle(isOn: $viewModel.useSilentTones) {
-                        Text("Enable Silent tones", comment: "silent tones label")
-                    }
-                    Button(action: { self.isSharePresented = true }) {
-                        Text("Share Medtrum patch logs", comment: "Share logs")
-                    }
-                    .sheet(isPresented: $isSharePresented, onDismiss: {}, content: {
-                        ActivityViewController(activityItems: viewModel.getLogs())
-                    })
-
-                    Button(action: {
-                        viewModel.showingDeleteConfirmation = true
-                    }) {
-                        Text("Delete Pump", comment: "Label for PumpManager deletion button")
-                            .foregroundColor(guidanceColors.critical)
-                    }
-                    .actionSheet(isPresented: $viewModel.showingDeleteConfirmation) {
-                        removePumpManagerActionSheet(deleteAction: viewModel.pumpRemovalAction)
-                    }
+            Section {
+                Button(action: { self.isSharePresented = true }) {
+                    Text("Share Medtrum patch logs", comment: "Share logs")
                 }
+                .sheet(isPresented: $isSharePresented, onDismiss: {}, content: {
+                    ActivityViewController(activityItems: viewModel.getLogs())
+                })
+
+                Button(action: {
+                    viewModel.showingDeleteConfirmation = true
+                }) {
+                    Text("Delete Pump", comment: "Label for PumpManager deletion button")
+                        .foregroundColor(guidanceColors.critical)
+                }
+                .actionSheet(isPresented: $viewModel.showingDeleteConfirmation) {
+                    removePumpManagerActionSheet(deleteAction: viewModel.pumpRemovalAction)
+                }
+            }
             }
             .elaraRows()
         }
